@@ -18,8 +18,8 @@ jobs:
 
       - name: Build Kali U-Boot Image
         run: |
-          chmod +x build_kali_opi5plus.sh
-          sudo bash ./build_kali_opi5plus.sh
+          chmod +x kali_opi5_plus_uboot.sh
+          sudo bash ./kali_opi5_plus_uboot.sh
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
