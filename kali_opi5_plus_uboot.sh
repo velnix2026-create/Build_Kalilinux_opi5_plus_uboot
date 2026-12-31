@@ -236,11 +236,11 @@ else
     echo "[SKIP] Kali RootFS already built."
 fi
 
-echo "[6/7] Creating 17GB U-Boot Image (p1=EFI 512M, p2=Boot 1G, p3=Root 7.5G, p4=Swap ~8G)..."
+echo "[6/7] Creating 17GB U-Boot Image (p1=EFI 512M, p2=Boot 1G, p3=Root 7.5G, p4=Swap ~4G)..."
 cd "${WORK_DIR}"
 KVER=$(cat "${STATE_DIR}/kernel_version.txt")
 rm -f "${IMG_RAW}"
-truncate -s  17G "${IMG_RAW}"
+truncate -s  13G "${IMG_RAW}"
 
 sgdisk --zap-all "${IMG_RAW}"
 sgdisk -n 1:32768:+512M   -t 1:EF00 -c 1:"EFI"       "${IMG_RAW}"
